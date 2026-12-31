@@ -171,6 +171,12 @@ footer .brand{color:#fff;margin-bottom:10px}
     </select>
     <label for="jMethod">Payment method</label>
     <select id="jMethod"><option value="qr">QR payment (UPI)</option><option value="cash">Cash at the gym</option></select>
+    <div id="qrBox" style="margin-top:18px;text-align:center;border:1px solid var(--text);padding:20px;background:#fff">
+      <strong>Scan to pay</strong>
+      <img src="payment-qr.png" alt="Pradeep Gym payment QR code" style="display:block;width:min(280px,80%);margin:14px auto" onerror="this.style.display='none';document.getElementById('qrSoon').style.display='block'">
+      <p id="qrSoon" class="muted" style="display:none">Payment QR code coming soon — please pay cash at the gym for now.</p>
+      <p class="muted">Pay the plan amount + ₹200 admission, then enter your transaction ID below.</p>
+    </div>
     <div id="txnRow"><label for="jTxn">Transaction ID (from your UPI app)</label><input id="jTxn" placeholder="e.g. 412345678901"></div>
     <button class="btn dark" type="submit" style="margin-top:24px;width:100%">Submit Joining Request</button>
     <div id="joinMsg" class="msg" role="status"></div>
@@ -256,6 +262,8 @@ document.querySelectorAll("[data-plan]").forEach(a =>
 const methodSel = document.getElementById("jMethod");
 function syncTxn() {
   document.getElementById("txnRow").style.display =
+    methodSel.value === "qr" ? "block" : "none";
+  document.getElementById("qrBox").style.display =
     methodSel.value === "qr" ? "block" : "none";
 }
 methodSel.addEventListener("change", syncTxn);
