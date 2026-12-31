@@ -31,7 +31,7 @@ h2{font-size:clamp(2rem,7vw,3.8rem);line-height:1.05;letter-spacing:.02em}
 .nav-links{display:flex;gap:22px;align-items:center}
 .nav-links a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .nav-signin{border:1px solid rgba(255,255,255,.6);padding:8px 12px}
-@media(max-width:640px){.nav-links a:not(.nav-signin){display:none}}
+@media(max-width:900px){.nav-links a:not(.nav-signin){display:none}}
 .hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 16px}
 .arch{width:min(78vw,320px);height:auto}
 .hero h1{font-size:clamp(2.7rem,11vw,7.2rem);line-height:.98;letter-spacing:.02em;margin-top:10px}
@@ -55,7 +55,13 @@ h2{font-size:clamp(2rem,7vw,3.8rem);line-height:1.05;letter-spacing:.02em}
 .price{font-size:60px;line-height:1;margin:10px 0}
 .plan ul{list-style:none;margin:16px 0 26px;color:var(--muted)}
 .plan.best ul{color:#cfc9ba}
-.plan .btn{margin-top:auto;width:100%}
+.plan{transition:transform .25s ease,box-shadow .25s ease}
+.plan:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.25);z-index:2;position:relative}
+.plan .btn{margin-top:auto;width:100%;transition:transform .2s ease,letter-spacing .2s ease}
+.plan .btn:hover{transform:scale(1.06);letter-spacing:.04em}
+.btn{transition:transform .2s ease}
+.btn:hover{transform:scale(1.05)}
+.btn:active{transform:scale(.98)}
 .tag{display:inline-block;border:1px solid #fff;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;align-self:flex-start}
 /* How */
 .how{background:#fff}
@@ -80,10 +86,10 @@ footer .brand{color:#fff;margin-bottom:10px}
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="home">
   <nav>
     <div class="brand">🏋 Pradeep Gym</div>
-    <div class="nav-links"><a href="#plans">Plans</a><a href="#visit">Visit</a><a class="nav-signin" href="#signin">Member sign-in</a></div>
+    <div class="nav-links"><a href="#home">Home</a><a href="#plans">Plans</a><a href="#timing">Timing</a><a href="#contact">Contact</a><a href="#join">Sign up</a><a href="#owner">Owner</a><a class="nav-signin" href="#signin">Member sign-in</a></div>
   </nav>
   <div class="hero-main">
     <svg class="arch" viewBox="0 0 320 74" aria-label="Pradeep Gym"><defs><path id="arc" d="M 12 68 Q 160 -34 308 68"/></defs><text fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="31" letter-spacing="3"><textPath href="#arc" startOffset="50%" text-anchor="middle">PRADEEP GYM</textPath></text></svg>
@@ -105,6 +111,21 @@ footer .brand{color:#fff;margin-bottom:10px}
     <div class="cell"><h3>🕐 Hours</h3><p>Mon–Sat<br>4:00–11:00 AM<br>4:00–10:00 PM<br>Sunday closed</p></div>
     <div class="cell"><h3>📞 Contact</h3><p class="muted">Phone and email to be added by the owner.</p></div>
   </div>
+</div></section>
+
+<section id="timing" style="background:#fff"><div class="wrap center">
+  <h2>Timing</h2>
+  <div class="cells">
+    <div class="cell"><h3>🌅 Morning batch</h3><p><strong>4:00 AM – 11:00 AM</strong><br><span class="muted">Monday to Saturday</span></p></div>
+    <div class="cell"><h3>🌆 Evening batch</h3><p><strong>4:00 PM – 10:00 PM</strong><br><span class="muted">Monday to Saturday</span></p></div>
+    <div class="cell"><h3>🛌 Sunday</h3><p><strong>Closed</strong><br><span class="muted">Rest day — streaks don’t break</span></p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="background:var(--paper)"><div class="wrap center">
+  <h2>Contact</h2>
+  <p class="muted" style="margin-top:16px">Address, phone and email to be added by the owner.</p>
+  <div class="btn-row"><a class="btn dark" href="#join">Sign up</a><a class="btn outline-dark" href="#signin">Member sign-in</a></div>
 </div></section>
 
 <section class="plans" id="plans"><div class="wrap center">
@@ -135,7 +156,7 @@ footer .brand{color:#fff;margin-bottom:10px}
 </div></section>
 
 <section class="form-section" id="join"><div class="form-wrap">
-  <h2 class="center">Join Pradeep Gym</h2>
+  <h2 class="center">Sign Up — Join Pradeep Gym</h2>
   <p class="muted center" style="margin-top:14px">After you submit, your membership stays <strong>pending</strong> until the owner approves your sign-up and payment. It starts the day after approval.</p>
   <form id="joinForm" novalidate>
     <label for="jName">Full name</label><input id="jName" required autocomplete="name" placeholder="Your name">
@@ -166,6 +187,17 @@ footer .brand{color:#fff;margin-bottom:10px}
     <div id="signInMsg" class="msg" role="status"></div>
   </form>
   <div id="memberCard" class="member-card" style="display:none"></div>
+</div></section>
+
+<section class="form-section" id="owner" style="background:var(--paper)"><div class="form-wrap">
+  <h2 class="center">Owner Section</h2>
+  <p class="muted center" style="margin-top:14px">Private area for the gym owner. Enter the owner PIN to see pending members and approve them. Membership starts the day after approval.</p>
+  <form id="ownerForm" novalidate>
+    <label for="oPin">Owner PIN</label><input id="oPin" type="password" inputmode="numeric" placeholder="••••">
+    <button class="btn dark" type="submit" style="margin-top:24px;width:100%">Open Owner Dashboard</button>
+    <div id="ownerMsg" class="msg" role="status"></div>
+  </form>
+  <div id="ownerPanel" style="display:none;margin-top:24px"></div>
 </div></section>
 
 <section class="closing">
@@ -327,6 +359,37 @@ document.getElementById("signInForm").addEventListener("submit", async (e) => {
     (m.end_date   ? "<strong>End date:</strong> "   + m.end_date   + "<br>" : "") +
     "<strong>Total check-ins:</strong> " + m.total_checkins + "</p>";
   card.style.display = "block";
+});
+
+/* ---------- Owner dashboard (RPCs in supabase/owner.sql) ---------- */
+let ownerPin = "";
+async function loadOwner() {
+  const panel = document.getElementById("ownerPanel");
+  const { data, error } = await db.rpc("owner_pending", { p_pin: ownerPin });
+  if (error) { showMsg("ownerMsg", "Owner dashboard is not set up yet, or the PIN is wrong. (" + error.message + ")", "err"); panel.style.display="none"; return; }
+  showMsg("ownerMsg", "Welcome, owner.", "ok");
+  if (!data || data.length === 0) { panel.innerHTML = "<div class='member-card'>No pending members. 🎉</div>"; panel.style.display="block"; return; }
+  panel.innerHTML = data.map(m =>
+    "<div class='member-card'><strong>" + m.name + "</strong> · " + m.phone + "<br>" +
+    "Plan: " + m.plan + " · Payment: " + m.method + " ₹" + m.amount +
+    (m.transaction_id ? " · Txn: " + m.transaction_id : "") +
+    "<br><button class='btn dark' style='margin-top:12px' onclick=\"approveMember('" + m.member_id + "')\">Approve member</button></div>"
+  ).join("");
+  panel.style.display = "block";
+}
+window.approveMember = async function(id) {
+  const { error } = await db.rpc("owner_approve", { p_pin: ownerPin, p_member: id });
+  if (error) return showMsg("ownerMsg", "Approve failed: " + error.message, "err");
+  showMsg("ownerMsg", "Approved. Membership starts tomorrow.", "ok");
+  loadOwner();
+};
+document.getElementById("ownerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!backendReady) return notConnected("ownerMsg");
+  ownerPin = document.getElementById("oPin").value.trim();
+  if (!ownerPin) return showMsg("ownerMsg", "Enter the owner PIN.", "err");
+  showMsg("ownerMsg", "Checking…", "info");
+  loadOwner();
 });
 </script>
 </body>
