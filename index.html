@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradeep Gym — Membership &amp; Joining</title>
+<meta name="description" content="Pradeep Gym. Monthly ₹700, Quarterly ₹1,800, Half-yearly ₹3,300. Open Mon–Sat 4–11 AM and 4–10 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{--ink:#111;--paper:#faf8f4;--muted:#6b675f;--line:#ddd6ca;--accent:#111}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;text-transform:uppercase;line-height:1.05;letter-spacing:.02em}
+  section{padding:72px 20px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--muted);margin-bottom:16px}
+  /* Hero */
+  .hero{background:#0d0d0d;color:#f5f1e8;text-align:center;padding:110px 20px 90px}
+  .hero .arch{font-family:'Playfair Display',serif;letter-spacing:.5em;text-transform:uppercase;font-size:14px;color:#cbbfa5}
+  .hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;margin:18px 0}
+  .hero p{max-width:560px;margin:0 auto 32px;color:#d8d2c4}
+  .btn{display:inline-block;background:#f5f1e8;color:#0d0d0d;padding:14px 34px;border-radius:999px;
+       text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border:1px solid #f5f1e8;cursor:pointer}
+  .btn.dark{background:#111;color:#faf8f4;border-color:#111}
+  .btn.ghost{background:transparent;color:inherit}
+  /* Visit / hours */
+  .grid{display:grid;gap:24px}
+  @media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+  .card h3{font-size:22px;margin-bottom:10px}
+  .muted{color:var(--muted)}
+  h2{font-size:clamp(32px,6vw,54px);margin-bottom:14px}
+  /* Pricing */
+  .price{font-family:'Playfair Display',serif;font-size:44px;font-weight:700}
+  .plan ul{list-style:none;margin:14px 0 22px;color:var(--muted)}
+  .plan.featured{background:#111;color:#faf8f4}
+  .plan.featured ul{color:#cfc9ba}
+  /* Forms */
+  form label{display:block;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:16px 0 6px}
+  form input,form select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;
+    font:inherit;background:#fff}
+  .msg{margin-top:16px;padding:14px 16px;border-radius:10px;display:none}
+  .msg.ok{display:block;background:#e9f5ec;border:1px solid #b7dcc0}
+  .msg.err{display:block;background:#fdecec;border:1px solid #f3c2c2}
+  .msg.info{display:block;background:#fff7e0;border:1px solid #ecd9a0}
+  .steps{counter-reset:step}
+  .steps .card{position:relative}
+  /* Closing */
+  .closing{background:#0d0d0d;color:#f5f1e8;text-align:center}
+  .closing h2{color:#f5f1e8}
+  footer{background:#0d0d0d;color:#8f897c;text-align:center;padding:26px 20px;font-size:13px;border-top:1px solid #262626}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="arch">Pradeep Gym</div>
+  <h1>Train.<br>Stay Consistent.</h1>
+  <p>Simple memberships, honest prices, and a daily check-in streak to keep you coming back.</p>
+  <a class="btn" href="#join">Join the Gym</a>
+  <a class="btn ghost" href="#plans" style="margin-left:10px">See Plans</a>
+</header>
+
+<!-- VISIT / HOURS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Visit Us</div>
+    <h2>Opening Hours</h2>
+    <div class="grid two" style="margin-top:28px">
+      <div class="card">
+        <h3>Monday – Saturday</h3>
+        <p>Morning: <strong>4:00 AM – 11:00 AM</strong><br>
+           Evening: <strong>4:00 PM – 10:00 PM</strong></p>
+        <p class="muted" style="margin-top:10px">Sunday: Closed</p>
+      </div>
+      <div class="card">
+        <h3>Location &amp; Contact</h3>
+        <!-- PLACEHOLDER: replace with the real address and phone number -->
+        <p class="muted">Address: <em>[Add gym address here]</em><br>
+           Phone / WhatsApp: <em>[Add phone number here]</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="plans" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker">Membership</div>
+    <h2>Choose Your Plan</h2>
+    <p class="muted">One-time admission fee of ₹200 applies to every new membership.</p>
+    <div class="grid three" style="margin-top:32px">
+      <div class="card plan">
+        <h3>Monthly</h3>
+        <div class="price">₹700</div>
+        <ul><li>1 month membership</li><li>+ ₹200 admission (one-time)</li><li>Daily check-in &amp; streak</li></ul>
+        <a class="btn dark" href="#join" data-plan="monthly">Join Monthly</a>
+      </div>
+      <div class="card plan featured">
+        <h3>Quarterly</h3>
+        <div class="price">₹1,800</div>
+        <ul><li>3 months membership</li><li>+ ₹200 admission (one-time)</li><li>Daily check-in &amp; streak</li></ul>
+        <a class="btn" href="#join" data-plan="quarterly">Join Quarterly</a>
+      </div>
+      <div class="card plan">
+        <h3>Half-Yearly</h3>
+        <div class="price">₹3,300</div>
+        <ul><li>6 months membership</li><li>+ ₹200 admission (one-time)</li><li>Daily check-in &amp; streak</li></ul>
+        <a class="btn dark" href="#join" data-plan="half_yearly">Join Half-Yearly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW JOINING WORKS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">How It Works</div>
+    <h2>Joining, Step by Step</h2>
+    <div class="grid three steps" style="margin-top:32px">
+      <div class="card"><h3>1. Fill the Form</h3>
+        <p class="muted">Your name, phone, email, plan, and a PIN you will use to sign in.</p></div>
+      <div class="card"><h3>2. Pay</h3>
+        <p class="muted">Pay by QR and enter the transaction ID, or choose cash and pay at the gym.
+        <!-- PLACEHOLDER: add the real UPI QR image / UPI ID here --></p></div>
+      <div class="card"><h3>3. Owner Approves</h3>
+        <p class="muted">The owner checks your payment and approves you. Your membership starts
+        <strong>the day after approval</strong> — not before.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN FORM -->
+<section id="join" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap" style="max-width:640px">
+    <div class="kicker">New Member</div>
+    <h2>Join Pradeep Gym</h2>
+    <p class="muted">After you submit, your membership stays <strong>pending</strong> until the owner
+    approves your sign-up and payment. It starts the day after approval.</p>
+
+    <form id="joinForm" novalidate>
+      <label for="jName">Full name</label>
+      <input id="jName" required autocomplete="name" placeholder="Your name">
+
+      <label for="jPhone">Phone number</label>
+      <input id="jPhone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+
+      <label for="jEmail">Email</label>
+      <input id="jEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+
+      <label for="jPin">Choose a PIN (4–8 digits, for sign-in)</label>
+      <input id="jPin" type="password" required inputmode="numeric" pattern="[0-9]{4,8}" placeholder="••••">
+
+      <label for="jPlan">Plan</label>
+      <select id="jPlan">
+        <option value="monthly">Monthly — ₹700 (+ ₹200 admission = ₹900)</option>
+        <option value="quarterly" selected>Quarterly — ₹1,800 (+ ₹200 admission = ₹2,000)</option>
+        <option value="half_yearly">Half-yearly — ₹3,300 (+ ₹200 admission = ₹3,500)</option>
+      </select>
+
+      <label for="jMethod">Payment method</label>
+      <select id="jMethod">
+        <option value="qr">QR payment (UPI)</option>
+        <option value="cash">Cash at the gym</option>
+      </select>
+
+      <div id="txnRow">
+        <label for="jTxn">Transaction ID (from your UPI app)</label>
+        <input id="jTxn" placeholder="e.g. 412345678901">
+      </div>
+
+      <button class="btn dark" type="submit" style="margin-top:24px;width:100%">Submit Joining Request</button>
+      <div id="joinMsg" class="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- MEMBER SIGN-IN -->
+<section id="signin">
+  <div class="wrap" style="max-width:640px">
+    <div class="kicker">Members</div>
+    <h2>Member Sign-In</h2>
+    <p class="muted">Sign in with your phone number and PIN to see your membership status.</p>
+    <form id="signInForm" novalidate>
+      <label for="sPhone">Phone number</label>
+      <input id="sPhone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+      <label for="sPin">PIN</label>
+      <input id="sPin" type="password" required inputmode="numeric" placeholder="••••">
+      <button class="btn dark" type="submit" style="margin-top:24px;width:100%">Sign In</button>
+      <div id="signInMsg" class="msg" role="status"></div>
+    </form>
+    <div id="memberCard" class="card" style="display:none;margin-top:24px"></div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="closing">
+  <div class="wrap">
+    <div class="kicker" style="color:#cbbfa5">Pradeep Gym</div>
+    <h2>Your First Day<br>Starts Tomorrow.</h2>
+    <p style="color:#d8d2c4;max-width:520px;margin:16px auto 30px">
+      Join today, get approved, and start training the next day.</p>
+    <a class="btn" href="#join">Join Now</a>
+  </div>
+</section>
+
+<footer>Pradeep Gym · Mon–Sat 4–11 AM &amp; 4–10 PM · Sunday closed</footer>
+
+<script>
+/* ============================================================
+   CONFIG — paste your Supabase project details here.
+   Supabase dashboard → Project Settings → API:
+     - Project URL  -> SUPABASE_URL
+     - anon public key -> SUPABASE_ANON_KEY
+   The anon key is safe to put in a public website ONLY because
+   Row Level Security (see supabase/schema.sql) limits what it
+   can do. NEVER paste the service_role key here.
+   ============================================================ */
+const CONFIG = {
+  SUPABASE_URL: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
+  SUPABASE_ANON_KEY: "PASTE_YOUR_SUPABASE_ANON_KEY_HERE"
+};
+
+const PLAN_PRICES = { monthly: 700, quarterly: 1800, half_yearly: 3300 };
+const ADMISSION_FEE = 200;
+
+const backendReady =
+  CONFIG.SUPABASE_URL.startsWith("https://") &&
+  !CONFIG.SUPABASE_URL.includes("PASTE_") &&
+  !CONFIG.SUPABASE_ANON_KEY.includes("PASTE_");
+
+const db = backendReady
+  ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY)
+  : null;
+
+function showMsg(id, text, kind) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "msg " + kind;
+}
+function notConnected(id) {
+  showMsg(id,
+    "The backend is not connected yet. The gym owner still needs to add the " +
+    "Supabase details to this page (see README). Please contact the gym directly to join.",
+    "info");
+}
+
+/* Plan buttons pre-select the plan in the join form */
+document.querySelectorAll("[data-plan]").forEach(a =>
+  a.addEventListener("click", () => {
+    document.getElementById("jPlan").value = a.dataset.plan;
+  }));
+
+/* Show transaction ID only for QR payments */
+const methodSel = document.getElementById("jMethod");
+function syncTxn() {
+  document.getElementById("txnRow").style.display =
+    methodSel.value === "qr" ? "block" : "none";
+}
+methodSel.addEventListener("change", syncTxn);
+syncTxn();
+
+/* ---------- Join form: insert pending member + pending payment ---------- */
+document.getElementById("joinForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!backendReady) return notConnected("joinMsg");
+
+  const name  = document.getElementById("jName").value.trim();
+  const phone = document.getElementById("jPhone").value.replace(/\D/g, "").slice(-10);
+  const email = document.getElementById("jEmail").value.trim();
+  const pin   = document.getElementById("jPin").value.trim();
+  const plan  = document.getElementById("jPlan").value;
+  const method = methodSel.value;
+  const txn   = document.getElementById("jTxn").value.trim();
+
+  if (!name || phone.length !== 10 || !email.includes("@"))
+    return showMsg("joinMsg", "Please enter your name, a 10-digit phone number, and a valid email.", "err");
+  if (!/^[0-9]{4,8}$/.test(pin))
+    return showMsg("joinMsg", "Your PIN must be 4 to 8 digits.", "err");
+  if (method === "qr" && !txn)
+    return showMsg("joinMsg", "Please enter the transaction ID from your UPI app, or choose cash.", "err");
+
+  showMsg("joinMsg", "Submitting…", "info");
+
+  /* Generate the member id here: anonymous visitors may insert a
+     pending member but cannot read the members table back (by
+     design, see schema.sql), so we cannot ask the database to
+     return the new row. */
+  const memberId = crypto.randomUUID();
+  const { error: mErr } = await db
+    .from("members")
+    .insert({ id: memberId, name, phone, email, pin, plan, status: "pending" });
+
+  if (mErr) {
+    const dup = (mErr.message || "").toLowerCase().includes("duplicate");
+    return showMsg("joinMsg",
+      dup ? "This phone number is already registered. Please sign in below, or contact the gym."
+          : "Could not submit: " + mErr.message, "err");
+  }
+
+  const amount = PLAN_PRICES[plan] + ADMISSION_FEE;
+  const { error: pErr } = await db.from("payments").insert({
+    member_id: memberId,
+    amount,
+    method,
+    transaction_id: method === "qr" ? txn : null,
+    status: "pending"
+  });
+
+  if (pErr)
+    return showMsg("joinMsg",
+      "Your details were saved, but the payment record failed: " + pErr.message +
+      " Please tell the gym owner.", "err");
+
+  showMsg("joinMsg",
+    "Request received! Your membership is pending. The owner will verify your " +
+    (method === "qr" ? "QR payment" : "cash payment") +
+    " and approve you. Your membership starts the day after approval. " +
+    "You can sign in below with your phone number and PIN to check your status.", "ok");
+  e.target.reset();
+  syncTxn();
+});
+
+/* ---------- Sign-in: phone + PIN via RPC (see schema.sql) ---------- */
+document.getElementById("signInForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!backendReady) return notConnected("signInMsg");
+
+  const phone = document.getElementById("sPhone").value.replace(/\D/g, "").slice(-10);
+  const pin   = document.getElementById("sPin").value.trim();
+  const card  = document.getElementById("memberCard");
+  card.style.display = "none";
+  showMsg("signInMsg", "Checking…", "info");
+
+  const { data, error } = await db.rpc("member_signin", {
+    p_phone: phone, p_pin: pin
+  });
+
+  if (error)
+    return showMsg("signInMsg", "Sign-in failed: " + error.message, "err");
+  if (!data || data.length === 0)
+    return showMsg("signInMsg", "Phone number or PIN is incorrect. Please try again.", "err");
+
+  const m = data[0];
+  showMsg("signInMsg", "Welcome back, " + m.name + "!", "ok");
+  const planName = { monthly: "Monthly", quarterly: "Quarterly", half_yearly: "Half-yearly" }[m.plan] || m.plan;
+  let statusText = {
+    pending: "Pending — waiting for owner approval. Your membership starts the day after approval.",
+    active:  "Active",
+    expired: "Expired — please renew at the gym."
+  }[m.status] || m.status;
+
+  card.innerHTML =
+    "<h3>" + m.name + "</h3>" +
+    "<p><strong>Plan:</strong> " + planName + "<br>" +
+    "<strong>Status:</strong> " + statusText + "<br>" +
+    (m.start_date ? "<strong>Start date:</strong> " + m.start_date + "<br>" : "") +
+    (m.end_date   ? "<strong>End date:</strong> "   + m.end_date   + "<br>" : "") +
+    "<strong>Total check-ins:</strong> " + m.total_checkins + "</p>";
+  card.style.display = "block";
+});
+</script>
+</body>
+</html>
