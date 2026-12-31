@@ -21,7 +21,8 @@
 -- account with full access — never the anon key.
 -- ============================================================
 
-create extension if not exists pgcrypto;
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 -- ---------- Plans ----------
 create table if not exists public.plans (
@@ -69,7 +70,7 @@ language plpgsql
 as $$
 begin
   if new.pin is not null and length(new.pin) > 0 then
-    new.pin_hash := crypt(new.pin, gen_salt('bf'));
+    new.pin_hash := extensions.crypt(new.pin, extensions.gen_salt('bf'));
     new.pin := null;
   end if;
   return new;
@@ -162,13 +163,13 @@ returns table (
 )
 language sql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
   select m.id, m.name, m.plan, m.status, m.start_date, m.end_date,
          (select count(*) from public.checkins c where c.member_id = m.id)
   from public.members m
   where m.phone = p_phone
-    and m.pin_hash = crypt(p_pin, m.pin_hash);
+    and m.pin_hash = extensions.crypt(p_pin, m.pin_hash);
 $$;
 
 revoke all on function public.member_signin(text, text) from public;
