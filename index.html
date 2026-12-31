@@ -76,6 +76,10 @@ form input,form select{width:100%;padding:13px 14px;border:1px solid var(--line)
 .msg.ok{display:block;background:#e9f5ec;border:1px solid #b7dcc0}
 .msg.err{display:block;background:#fdecec;border:1px solid #f3c2c2}
 .msg.info{display:block;background:#fff7e0;border:1px solid #ecd9a0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:12px 0 28px}
+th,td{border:1px solid var(--line);padding:9px;text-align:left}
+th{background:var(--ink);color:#fff;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.table-scroll{overflow-x:auto}
 .member-card{background:#fff;border:1px solid var(--text);padding:24px;margin-top:24px}
 /* Closing */
 .closing{color:#fff;text-align:center;padding:96px 16px;
@@ -366,8 +370,34 @@ document.getElementById("signInForm").addEventListener("submit", async (e) => {
     (m.start_date ? "<strong>Start date:</strong> " + m.start_date + "<br>" : "") +
     (m.end_date   ? "<strong>End date:</strong> "   + m.end_date   + "<br>" : "") +
     "<strong>Total check-ins:</strong> " + m.total_checkins + "</p>";
+  card.innerHTML += "<div id='streakBox' style='margin-top:16px'></div>" +
+    "<button class='btn dark' style='margin-top:16px;width:100%' onclick=\"doCheckin('" + phone + "','" + pin + "')\">✅ Check In Today</button>" +
+    "<div id='historyBox' style='margin-top:16px'></div>";
   card.style.display = "block";
+  loadHistory(phone, pin);
 });
+window.doCheckin = async function(phone, pin) {
+  const { data, error } = await db.rpc("member_checkin", { p_phone: phone, p_pin: pin });
+  showMsg("signInMsg", error ? error.message : data, error ? "err" : "ok");
+  if (!error) loadHistory(phone, pin);
+};
+window.loadHistory = async function(phone, pin) {
+  const { data, error } = await db.rpc("member_history", { p_phone: phone, p_pin: pin });
+  const sb = document.getElementById("streakBox"), hb = document.getElementById("historyBox");
+  if (error || !sb) { if (sb) sb.innerHTML = "<span class='muted'>Streak will appear after dashboard setup.</span>"; return; }
+  const dates = new Set((data||[]).map(r => r.checkin_date));
+  let streak = 0, d = new Date();
+  const fmt = x => x.toISOString().slice(0,10);
+  if (!dates.has(fmt(d))) d.setDate(d.getDate()-1);
+  while (true) {
+    if (d.getDay() === 0) { d.setDate(d.getDate()-1); continue; }
+    if (dates.has(fmt(d))) { streak++; d.setDate(d.getDate()-1); } else break;
+  }
+  sb.innerHTML = "<strong style='font-size:22px'>🔥 Current streak: " + streak + " day" + (streak===1?"":"s") + "</strong><br><span class='muted'>Sundays don’t break your streak.</span>";
+  hb.innerHTML = "<strong>Attendance (recent)</strong>" + ((data&&data.length)
+    ? "<div class='table-scroll'><table><tr><th>Date</th><th>Status</th></tr>" + data.map(r=>"<tr><td>"+r.checkin_date+"</td><td>Present ✅</td></tr>").join("") + "</table></div>"
+    : "<p class='muted'>No check-ins yet. Tap Check In Today at the gym.</p>");
+};
 
 /* ---------- Owner dashboard (RPCs in supabase/owner.sql) ---------- */
 let ownerPin = "";
@@ -384,6 +414,23 @@ async function loadOwner() {
     "<br><button class='btn dark' style='margin-top:12px' onclick=\"approveMember('" + m.member_id + "')\">Approve member</button></div>"
   ).join("");
   panel.style.display = "block";
+  loadOwnerTables();
+}
+async function loadOwnerTables() {
+  const panel = document.getElementById("ownerPanel");
+  const [mem, pay, tod] = await Promise.all([
+    db.rpc("owner_members", { p_pin: ownerPin }),
+    db.rpc("owner_payments", { p_pin: ownerPin }),
+    db.rpc("owner_today", { p_pin: ownerPin })
+  ]);
+  if (mem.error) { panel.innerHTML += "<p class='muted' style='margin-top:16px'>Member/payment tables will appear after dashboard setup in Supabase.</p>"; return; }
+  const tbl = (title, heads, rows) => "<h3 style='margin-top:28px'>" + title + "</h3><div class='table-scroll'><table><tr>" +
+    heads.map(h=>"<th>"+h+"</th>").join("") + "</tr>" +
+    (rows.length ? rows.join("") : "<tr><td colspan='"+heads.length+"'>No records yet</td></tr>") + "</table></div>";
+  panel.innerHTML +=
+    tbl("Today’s Check-ins", ["Name","Phone","Date"], (tod.data||[]).map(r=>"<tr><td>"+r.name+"</td><td>"+r.phone+"</td><td>"+r.checkin_date+"</td></tr>")) +
+    tbl("All Members", ["Name","Phone","Plan","Status","Start","End","Check-ins"], (mem.data||[]).map(r=>"<tr><td>"+r.name+"</td><td>"+r.phone+"</td><td>"+r.plan+"</td><td>"+r.status+"</td><td>"+(r.start_date||"-")+"</td><td>"+(r.end_date||"-")+"</td><td>"+r.total_checkins+"</td></tr>")) +
+    tbl("Payment Records", ["Member","Phone","Amount","Method","Transaction ID","Status","Date"], (pay.data||[]).map(r=>"<tr><td>"+r.member_name+"</td><td>"+r.phone+"</td><td>₹"+r.amount+"</td><td>"+r.method+"</td><td>"+(r.transaction_id||"-")+"</td><td>"+r.status+"</td><td>"+String(r.paid_on).slice(0,10)+"</td></tr>"));
 }
 window.approveMember = async function(id) {
   const { error } = await db.rpc("owner_approve", { p_pin: ownerPin, p_member: id });
