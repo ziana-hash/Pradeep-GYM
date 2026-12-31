@@ -7,7 +7,7 @@ on conflict (id) do update set pin_hash = excluded.pin_hash;
 alter table public.owner_settings enable row level security;
 
 create or replace function public.owner_pending(p_pin text)
-returns table(member_id uuid, name text, phone text, plan text, method text, amount numeric, transaction_id text)
+returns table(member_id uuid, name text, phone text, plan text, method text, amount integer, transaction_id text)
 language plpgsql security definer set search_path = public, extensions as $$
 begin
   if not exists (select 1 from owner_settings where pin_hash = extensions.crypt(p_pin, pin_hash)) then
